@@ -1,0 +1,60 @@
+﻿<Window x:Class="ConnectionsAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Network Analyzer" Height="500" Width="700" Background="#F0F0F0">
+    <Grid Margin="10">
+        <TabControl>
+            <TabItem Header="Сетевые адаптеры">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DockPanel>
+                        <Button DockPanel.Dock="Top" Content="Обновить список" Click="RefreshInterfaces_Click" Margin="0,0,0,10"/>
+                        <ListBox x:Name="InterfaceList" DisplayMemberPath="Name" SelectionChanged="InterfaceList_SelectionChanged"/>
+                    </DockPanel>
+
+                    <GroupBox Grid.Column="1" Header="Информация об интерфейсе" Margin="10,0,0,0">
+                        <ScrollViewer>
+                            <TextBlock x:Name="DetailsText" TextWrapping="Wrap" Padding="10" FontSize="14" FontFamily="Consolas"/>
+                        </ScrollViewer>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Анализ URL/DNS">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <Label Content="Введите URL (например, https://google.com:443/search?q=dotnet#top):"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="UrlInput" Height="25" VerticalContentAlignment="Center" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Content="Анализировать" Width="120" Click="AnalyzeUrl_Click"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <GroupBox Grid.Row="1" Header="Результаты анализа" Margin="0,10">
+                        <TextBox x:Name="UrlResults" IsReadOnly="True" VerticalScrollBarVisibility="Auto" 
+                                 FontFamily="Consolas" Background="White"/>
+                    </GroupBox>
+
+                    <StackPanel Grid.Row="2">
+                        <Label Content="История проверок:"/>
+                        <ComboBox x:Name="HistoryCombo" SelectionChanged="HistoryCombo_SelectionChanged"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
